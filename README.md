@@ -1,5 +1,6 @@
 # KlimaPanel
 
+Wichtig: Dieses Repository wurde KI-generiert und ist für mich gedacht.
 Raumklima und Luftqualität des ganzen Hauses als eigenes Panel in Home Assistant – ohne Konfiguration.
 KlimaPanel liest Bereiche, Etagen und Sensoren aus Home Assistant, ordnet sie den Räumen zu, bewertet die Werte
 und zeigt, wo gelüftet werden sollte.
