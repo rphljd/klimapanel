@@ -1,0 +1,3 @@
+pytest-homeassistant-custom-component
+# Passend zur installierten Home-Assistant-Version (siehe homeassistant/package_constraints.txt):
+home-assistant-frontend

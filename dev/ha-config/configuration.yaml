@@ -1,0 +1,247 @@
+# Erzeugt von dev/demo.mjs. Nicht von Hand ändern.
+default_config:
+
+homeassistant:
+  name: Demo-Haus
+  unit_system: metric
+  time_zone: Europe/Zurich
+  country: CH
+
+logger:
+  default: warning
+  logs:
+    custom_components.klimapanel: debug
+
+input_boolean:
+  kp_heizung_wohnzimmer:
+    name: Heizung Wohnzimmer
+  kp_heizung_kinderzimmer:
+    name: Heizung Kinderzimmer
+
+climate:
+  - platform: generic_thermostat
+    name: Wohnzimmer Thermostat
+    unique_id: kp_thermostat_wohnzimmer
+    heater: input_boolean.kp_heizung_wohnzimmer
+    target_sensor: sensor.wohnzimmer_temperatur
+    target_temp: 21.5
+    initial_hvac_mode: heat
+    min_temp: 5
+    max_temp: 28
+  - platform: generic_thermostat
+    name: Kinderzimmer Thermostat
+    unique_id: kp_thermostat_kinderzimmer
+    heater: input_boolean.kp_heizung_kinderzimmer
+    target_sensor: sensor.kinderzimmer_temperatur
+    target_temp: 21.5
+    initial_hvac_mode: heat
+    min_temp: 5
+    max_temp: 28
+
+template:
+  - sensor:
+      - name: "Wohnzimmer Temperatur"
+        unique_id: kp_wohnzimmer_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (21.8 + 0.4 * sin(now().timestamp() / 600 + 24)) | round(1) }}"
+      - name: "Wohnzimmer Luftfeuchtigkeit"
+        unique_id: kp_wohnzimmer_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (43 + 2 * sin(now().timestamp() / 600 + 30)) | round(0) }}"
+      - name: "Wohnzimmer CO2"
+        unique_id: kp_wohnzimmer_co2
+        device_class: carbon_dioxide
+        unit_of_measurement: "ppm"
+        state_class: measurement
+        state: "{{ (720 + 90 * sin(now().timestamp() / 600 + 17)) | round(0) }}"
+      - name: "Wohnzimmer Feinstaub PM2.5"
+        unique_id: kp_wohnzimmer_feinstaub_pm2_5
+        device_class: pm25
+        unit_of_measurement: "μg/m³"
+        state_class: measurement
+        state: "{{ (6 + 2 * sin(now().timestamp() / 600 + 29)) | round(0) }}"
+      - name: "Wohnzimmer Fensterbank Temperatur"
+        unique_id: kp_wohnzimmer_fensterbank_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (18.9 + 0.5 * sin(now().timestamp() / 600 + 36)) | round(1) }}"
+      - name: "Küche Temperatur"
+        unique_id: kp_kuche_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (21.4 + 0.5 * sin(now().timestamp() / 600 + 19)) | round(1) }}"
+      - name: "Küche Luftfeuchtigkeit"
+        unique_id: kp_kuche_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (48 + 4 * sin(now().timestamp() / 600 + 25)) | round(0) }}"
+      - name: "Küche VOC"
+        unique_id: kp_kuche_voc
+        device_class: volatile_organic_compounds_parts
+        unit_of_measurement: "ppb"
+        state_class: measurement
+        state: "{{ (310 + 60 * sin(now().timestamp() / 600 + 12)) | round(0) }}"
+      - name: "Büro Temperatur"
+        unique_id: kp_buro_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (22.6 + 0.3 * sin(now().timestamp() / 600 + 18)) | round(1) }}"
+      - name: "Büro Luftfeuchtigkeit"
+        unique_id: kp_buro_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (38 + 2 * sin(now().timestamp() / 600 + 24)) | round(0) }}"
+      - name: "Büro CO2"
+        unique_id: kp_buro_co2
+        device_class: carbon_dioxide
+        unit_of_measurement: "ppm"
+        state_class: measurement
+        state: "{{ (1520 + 60 * sin(now().timestamp() / 600 + 11)) | round(0) }}"
+      - name: "Eingang Temperatur"
+        unique_id: kp_eingang_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (19.2 + 0.3 * sin(now().timestamp() / 600 + 21)) | round(1) }}"
+      - name: "Schlafzimmer Temperatur"
+        unique_id: kp_schlafzimmer_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (19.7 + 0.3 * sin(now().timestamp() / 600 + 26)) | round(1) }}"
+      - name: "Schlafzimmer Luftfeuchtigkeit"
+        unique_id: kp_schlafzimmer_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (60 + 2 * sin(now().timestamp() / 600 + 32)) | round(0) }}"
+      - name: "Schlafzimmer CO2"
+        unique_id: kp_schlafzimmer_co2
+        device_class: carbon_dioxide
+        unit_of_measurement: "ppm"
+        state_class: measurement
+        state: "{{ (880 + 120 * sin(now().timestamp() / 600 + 19)) | round(0) }}"
+      - name: "Kinderzimmer Temperatur"
+        unique_id: kp_kinderzimmer_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (20.9 + 0.3 * sin(now().timestamp() / 600 + 26)) | round(1) }}"
+      - name: "Kinderzimmer Luftfeuchtigkeit"
+        unique_id: kp_kinderzimmer_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (0 + 0 * sin(now().timestamp() / 600 + 32)) | round(0) }}"
+        availability: "{{ false }}"
+      - name: "Kinderzimmer CO2"
+        unique_id: kp_kinderzimmer_co2
+        device_class: carbon_dioxide
+        unit_of_measurement: "ppm"
+        state_class: measurement
+        state: "{{ (640 + 80 * sin(now().timestamp() / 600 + 19)) | round(0) }}"
+      - name: "Bad Temperatur"
+        unique_id: kp_bad_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (23.4 + 0.6 * sin(now().timestamp() / 600 + 17)) | round(1) }}"
+      - name: "Bad Luftfeuchtigkeit"
+        unique_id: kp_bad_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (72 + 4 * sin(now().timestamp() / 600 + 23)) | round(0) }}"
+      - name: "Waschküche Temperatur"
+        unique_id: kp_waschkuche_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (23.2 + 0.4 * sin(now().timestamp() / 600 + 24)) | round(1) }}"
+      - name: "Waschküche Luftfeuchtigkeit"
+        unique_id: kp_waschkuche_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (33 + 3 * sin(now().timestamp() / 600 + 30)) | round(0) }}"
+      - name: "Hobbyraum CO2"
+        unique_id: kp_hobbyraum_co2
+        device_class: carbon_dioxide
+        unit_of_measurement: "ppm"
+        state_class: measurement
+        state: "{{ (560 + 40 * sin(now().timestamp() / 600 + 16)) | round(0) }}"
+      - name: "Keller Temperatur"
+        unique_id: kp_keller_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (12.5 + 0.2 * sin(now().timestamp() / 600 + 20)) | round(1) }}"
+      - name: "Keller Luftfeuchtigkeit"
+        unique_id: kp_keller_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (63 + 2 * sin(now().timestamp() / 600 + 26)) | round(0) }}"
+      - name: "Keller Radon"
+        unique_id: kp_keller_radon
+        unit_of_measurement: "Bq/m³"
+        state_class: measurement
+        state: "{{ (140 + 20 * sin(now().timestamp() / 600 + 15)) | round(0) }}"
+      - name: "Wintergarten Temperatur"
+        unique_id: kp_wintergarten_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (7.5 + 1.5 * sin(now().timestamp() / 600 + 26)) | round(1) }}"
+      - name: "Wintergarten Luftfeuchtigkeit"
+        unique_id: kp_wintergarten_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (57 + 3 * sin(now().timestamp() / 600 + 32)) | round(0) }}"
+      - name: "Garten Temperatur"
+        unique_id: kp_garten_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (1.4 + 2.5 * sin(now().timestamp() / 600 + 20)) | round(1) }}"
+      - name: "Garten Luftfeuchtigkeit"
+        unique_id: kp_garten_luftfeuchtigkeit
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        state: "{{ (83 + 5 * sin(now().timestamp() / 600 + 26)) | round(0) }}"
+      - name: "Garten Luftdruck"
+        unique_id: kp_garten_luftdruck
+        device_class: atmospheric_pressure
+        unit_of_measurement: "hPa"
+        state_class: measurement
+        state: "{{ (970 + 2 * sin(now().timestamp() / 600 + 19)) | round(0) }}"
+      - name: "Dachboden Temperatur"
+        unique_id: kp_dachboden_temperatur
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        state: "{{ (9.5 + 1 * sin(now().timestamp() / 600 + 23)) | round(1) }}"
+  - binary_sensor:
+      - name: "Wohnzimmer Fenster"
+        unique_id: kp_fenster_wohnzimmer
+        device_class: window
+        state: "{{ false }}"
+      - name: "Büro Fenster"
+        unique_id: kp_fenster_buro
+        device_class: window
+        state: "{{ false }}"
+      - name: "Bad Fenster"
+        unique_id: kp_fenster_bad
+        device_class: window
+        state: "{{ true }}"

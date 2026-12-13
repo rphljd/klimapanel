@@ -1,0 +1,35 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KlimaPanel",
+        "description": "Adds KlimaPanel to the sidebar: temperatures and air quality of every room, found automatically from your areas, floors and sensors."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "KlimaPanel is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KlimaPanel",
+        "data": {
+          "title": "Name in the sidebar",
+          "icon": "Icon in the sidebar",
+          "language": "Language of the panel",
+          "admin_only": "Only administrators see the panel"
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "auto": "Same as Home Assistant",
+        "de": "Deutsch",
+        "en": "English"
+      }
+    }
+  }
+}

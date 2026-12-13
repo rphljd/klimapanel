@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+dev/ha-config/*
+!dev/ha-config/configuration.yaml
+dev/.auth.json
+test-results/

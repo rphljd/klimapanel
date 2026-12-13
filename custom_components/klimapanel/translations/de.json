@@ -1,0 +1,35 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KlimaPanel",
+        "description": "Fügt KlimaPanel zur Seitenleiste hinzu: Temperaturen und Luftqualität aller Räume, automatisch erkannt aus deinen Bereichen, Etagen und Sensoren."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "KlimaPanel ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KlimaPanel",
+        "data": {
+          "title": "Name in der Seitenleiste",
+          "icon": "Symbol in der Seitenleiste",
+          "language": "Sprache des Panels",
+          "admin_only": "Nur Administratoren sehen das Panel"
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "auto": "Wie Home Assistant",
+        "de": "Deutsch",
+        "en": "English"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "klimapanel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "e2e": "node tests/e2e/run.mjs",
+    "perf": "node tests/e2e/perf.mjs"
+  }
+}

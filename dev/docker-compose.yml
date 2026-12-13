@@ -1,0 +1,14 @@
+# Wegwerf-Instanz von Home Assistant für Entwicklung und Tests.
+#   docker compose up -d && node dev/setup.mjs     (aus dem Projektordner: docker compose -f dev/docker-compose.yml up -d)
+# Danach: http://localhost:8123  Benutzer "dev", Passwort "klimapanel-dev" (nur für diese Instanz).
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: klimapanel-dev
+    network_mode: host
+    environment:
+      KLIMAPANEL_DEV: "1"
+      TZ: Europe/Zurich
+    volumes:
+      - ./ha-config:/config
+      - ../custom_components/klimapanel:/config/custom_components/klimapanel:ro
