@@ -1,7 +1,7 @@
 {
   "domain": "klimapanel",
   "name": "KlimaPanel",
-  "coderphljds": [],
+  "codeowners": ["@rphljd"],
   "config_flow": true,
   "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
   "documentation": "https://github.com/rphljd/klimapanel",

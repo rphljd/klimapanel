@@ -228,15 +228,15 @@ def ws_settings_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveC
     user_id = connection.user.id
 
     @callback
-    def forward(rphljd: str | None, revision: int) -> None:
+    def forward(owner: str | None, revision: int) -> None:
         ps = _settings(hass)
         if ps is None:
             return
         own = ps.personal.get(user_id)
         # Someone else's own copy is not for this screen; neither are the shared ones while this user has their own.
-        if rphljd is not None and rphljd != user_id:
+        if owner is not None and owner != user_id:
             return
-        if rphljd is None and own is not None:
+        if owner is None and own is not None:
             return
         store = own if own is not None else ps.shared
         connection.send_message(
